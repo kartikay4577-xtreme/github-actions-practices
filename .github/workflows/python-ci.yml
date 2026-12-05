@@ -47,9 +47,13 @@ jobs:
         id: version
         run: echo "value=1.0.0" >> "$GITHUB_OUTPUT"
 
+      
       - name: Display version
-        if: ${{ success() }}
-        run: echo "Application version: ${{ steps.version.outputs.value }}"
+        if: success()
+        env:
+          APP_VERSION: ${{ steps.version.outputs.value }}
+        run: echo "Application version: $APP_VERSION"
+
 
       - name: Cleanup
         if: ${{ always() }}
