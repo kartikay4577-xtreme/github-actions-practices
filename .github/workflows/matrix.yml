@@ -9,6 +9,7 @@ jobs:
     runs-on: ubuntu-latest
 
     strategy:
+      fail-fast: false
       matrix:
         python-version: ['3.11', '3.12', '3.13']
 
@@ -27,3 +28,5 @@ jobs:
 
       - name: Run tests
         run: pytest -v        
+
+
